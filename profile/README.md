@@ -14,7 +14,7 @@ The core rule: **you own your profiles.** If you own them, you can switch, and i
 
 **Your profiles.** To own your profiles, you start by creating one secret seed held in your password manager. From it, your device creates a separate profile for each role you play (seller, renter, tutor) following a public recipe, so any app with your seed opens the same profiles. Nothing public links your profiles to each other, or to you.
 
-**Markets.** Each category where people deal with each other (clothing sales, car rentals, tutoring) is called a market. Each market has an open JSON standard that defines its roles and the exact shape of its listings and reviews.
+**Markets.** Each kind of dealing between people (clothing sales, car rentals, tutoring) is called a market. Each market has an open JSON standard that defines its roles and the exact shape of its listings and reviews.
 
 ### 2. Independent services
 
@@ -46,29 +46,29 @@ How we interact with software is moving to plain English, with AI apps even star
 
 ## Where we are
 
-We built the initial standards and services so the network works from day one, and the first version is live with some simple markets. You can [open the web app](https://app.forest.foundation) to get verified, create profiles, and connect your AI in under five minutes, or [browse the live index](https://index.forest.foundation) for free with no sign-up.
+We built the initial standards and services so the network works from day one, and we are rebuilding that first version for launch.
 
 Everything is open source on GitHub (visit each repository for full technical details):
 
-**[Standard](https://github.com/foundationforest/standard):** The shared formats and cryptography (keys derived from your seed, zero-knowledge proofs, signed folders where each profile's data lives, and on-chain escrows for payments).
+**[Standards](https://github.com/foundationforest/standards):** The shared formats and cryptography (keys derived from your seed, zero-knowledge proofs, signed folders where each profile's data lives, and on-chain escrows for payments).
 
-**[Markets](https://github.com/foundationforest/markets):** The open JSON standards defining the roles, listings, and reviews in each market. Anyone can propose a new one.
+**[Shapes](https://github.com/foundationforest/shapes):** The open JSON standards defining the roles, listings, and reviews in each market. Anyone can propose a new one.
 
 **[Services](https://github.com/foundationforest/services):** The first verifier, host, index, and AI connector (MCP), which we run so the network works out of the box, while anyone can run their own to compete.
 
 **[App](https://github.com/foundationforest/app):** The web control panel to get verified, manage your profiles, and connect your AI.
 
-The Forest Foundation is a non-profit building this open network. Starting is free, and to sustain the foundation we charge small fees on some of our services. Our finances are public.
+The Forest Foundation is a non-profit building this open network. Starting is free, and to sustain the foundation we charge small fees on some of our services. We will publish our finances.
 
 ## What comes next
 
-**Payments.** Payments are not live yet, but every profile already has its own pay address, and the on-chain escrow is built and being tested. Next is turning it on in the app so you and your AI can transact safely.
+**Payments.** Payments are not live yet. An early on-chain escrow is built and being tested. Next is turning it on in the app so you and your AI can transact safely.
 
 **Upgraded app.** A mobile app with new features, like notifications, easy ways to move money in and out, and its own AI chat, with the option to run models on your device for more privacy.
 
 **Private data.** The same folder that holds a profile's public listings can also hold private data, locked so only you and the access keys you choose can open it, like health records for your doctor or notes your AI keeps for you. The standard already supports it; next is putting it to use in the app.
 
-**More complex markets.** As payments, stronger evidence for reviews (like payment receipts), and new services like arbiters, guarantees, or live tracking mature, more complex markets can begin to exist on top of them.
+**More complex markets.** As payments and new services like arbiters, guarantees, or live tracking mature, more complex markets can begin to exist on top of them.
 
 It's not perfect yet, but it's enough to show this can work. Growing Forest from simple deals into the rest of the economy takes a community: we need coders to stress-test and improve the architecture, people to propose and mature new markets, founders to build the missing services (or better versions of ours), and most of all, users to try it out.
 
@@ -96,7 +96,7 @@ The app and basic face verification are free, and come with starter credits that
 
 **What stops fake or unfair reviews?**
 
-First, indexes ignore reviews from unverified profiles, so nobody can create fake accounts to spam scores. Second, if a real, verified person starts writing fake or unfair reviews, others can report them, and indexes weigh each reviewer by their own reputation and habits so they start counting for very little.
+First, indexes ignore reviews from unverified profiles, so nobody can create fake profiles to spam scores. Second, if a real, verified person starts writing fake or unfair reviews, others can report them, and indexes weigh each reviewer by their own reputation and habits so they start counting for very little.
 
 **Do I have to start from zero in every market?**
 
