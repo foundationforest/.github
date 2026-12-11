@@ -10,25 +10,25 @@ It doesn't have to work this way anymore. Today's technology lets us rethink how
 
 The core rule: **you own your profiles.** If you own them, you can switch, and if you can switch, nobody can lock you in. Everything else a platform does (verifying users, storing listings, ranking results) unbundles into a mix of open standards and independent services competing to serve you. Coordinating all of this by hand would be too complex, so your AI handles it for you in plain English.
 
-### 1. Open standards: your profiles and markets
+### 1. Open standards: your profiles and categories
 
 **Your profiles.** To own your profiles, you start by creating one secret seed held in your password manager. From it, your device creates a separate profile for each role you play (seller, renter, tutor) following a public recipe, so any app with your seed opens the same profiles. Nothing public links your profiles to each other, or to you.
 
-**Markets.** Each category where people deal with each other (clothing sales, car rentals, tutoring) is called a market. Each market has an open JSON standard that defines its roles and the exact shape of its listings and reviews.
+**Categories.** Each kind of dealing between people (clothing sales, car rentals, tutoring) is called a category. Each category has an open JSON standard that defines its roles and the exact shape of its listings and reviews.
 
 ### 2. Independent services
 
-Most markets need the same basic services to work, and anyone can run them. For example:
+Most categories need the same basic services to work, and anyone can run them. For example:
 
-**Verifier.** Platforms check who is real so bad actors can't simply start over. Now, independent verifiers check that you're a real, unique person and sign your seed without ever seeing it. From that signature, your device proves that every profile you create comes from a verified seed without showing which one, allowing only one profile per role in each market.
+**Verifier.** Platforms check who is real so bad actors can't simply start over. Now, independent verifiers check that you're a real, unique person and sign your seed without ever seeing it. From that signature, your device proves that every profile you create comes from a verified seed without showing which one, allowing only one profile per role in each category.
 
-**Host.** Platforms lock your listings and reviews inside their apps. Now, your profiles post them in each market's standard shape to a host you choose, signed so nobody can fake them and kept online for anyone to read. Messages to your profiles wait there too, locked so only you can read them.
+**Host.** Platforms lock your listings and reviews inside their apps. Now, your profiles post them in each category's standard shape to a host you choose, signed so nobody can fake them and kept online for anyone to read. Messages to your profiles wait there too, locked so only you can read them.
 
-**Index.** Platforms decide what you see with their own private algorithm. Now, because hosts are public, anyone can read a market's listings and reviews to create their own indexes and rank profiles with their own algorithms.
+**Index.** Platforms decide what you see with their own private algorithm. Now, because hosts are public, anyone can read a category's listings and reviews to create their own indexes and rank profiles with their own algorithms.
 
 **Escrow.** Platforms hold your money in the middle of a deal. Now, payments can be locked in code-based escrows in digital dollars and released only on the terms you both agreed to, with the option to pick an arbiter in advance in case of a disagreement.
 
-These few services are enough for many markets to work. Each of them is a market of its own, so providers compete for your choice and you can switch anytime.
+These few services are enough for many categories to work. Each of them is a market of its own, so providers compete for your choice and you can switch anytime.
 
 ### 3. Using it: your AI
 
@@ -38,39 +38,39 @@ How we interact with software is moving to plain English, with AI apps even star
 
 **Fair competition.** Indexes rank profiles by public reviews and the verifiers behind them. The way up is a better reputation earned through good work at a fair price, not a bigger ad spend.
 
-**One shared network.** Buyers and sellers in each market find each other in one place, instead of splitting across rival apps. You get the reach of a monopoly without the monopolist.
+**One shared network.** Buyers and sellers in each category find each other in one place, instead of splitting across rival apps. You get the reach of a monopoly without the monopolist.
 
-**Any market can exist.** Anyone can propose a new market without building a company or an app. Joining takes one tap, and because you verify once, every new profile you create starts verified.
+**Any category can exist.** Anyone can propose a new category without building a company or an app. Joining takes one tap, and because you verify once, every new profile you create starts verified.
 
 **Beyond platforms.** Many companies exist just to bundle separate markets together. Once each piece is an open market on the same network, your AI can put multi-step deals together on the spot without needing a company in the middle.
 
 ## Where we are
 
-We built the initial standards and services so the network works from day one, and the first version is live with some simple markets. You can [open the web app](https://app.forest.foundation) to get verified, create profiles, and connect your AI in under five minutes, or [browse the live index](https://index.forest.foundation) for free with no sign-up.
+We built the initial standards and services so the network works from day one, and a first version runs as a test with some simple categories while we rebuild it for launch. You can [open the web app](https://app.forest.foundation) to get verified, create profiles, and connect your AI in under five minutes, or [browse the index](https://index.forest.foundation) for free with no sign-up.
 
 Everything is open source on GitHub (visit each repository for full technical details):
 
-**[Standard](https://github.com/foundationforest/standard):** The shared formats and cryptography (keys derived from your seed, zero-knowledge proofs, signed folders where each profile's data lives, and on-chain escrows for payments).
+**[Standards](https://github.com/foundationforest/standards):** The shared formats and cryptography (keys derived from your seed, zero-knowledge proofs, signed folders where each profile's data lives, and on-chain escrows for payments).
 
-**[Markets](https://github.com/foundationforest/markets):** The open JSON standards defining the roles, listings, and reviews in each market. Anyone can propose a new one.
+**[Categories](https://github.com/foundationforest/categories):** The open JSON standards defining the roles, listings, and reviews in each category. Anyone can propose a new one.
 
 **[Services](https://github.com/foundationforest/services):** The first verifier, host, index, and AI connector (MCP), which we run so the network works out of the box, while anyone can run their own to compete.
 
 **[App](https://github.com/foundationforest/app):** The web control panel to get verified, manage your profiles, and connect your AI.
 
-The Forest Foundation is a non-profit building this open network. Starting is free, and to sustain the foundation we charge small fees on some of our services. Our finances are public.
+The Forest Foundation is a non-profit building this open network. Starting is free, and to sustain the foundation we charge small fees on some of our services. We will publish our finances.
 
 ## What comes next
 
-**Payments.** Payments are not live yet, but every profile already has its own pay address, and the on-chain escrow is built and being tested. Next is turning it on in the app so you and your AI can transact safely.
+**Payments.** Payments are not live yet. An early on-chain escrow is built and being tested. Next is turning it on in the app so you and your AI can transact safely.
 
 **Upgraded app.** A mobile app with new features, like notifications, easy ways to move money in and out, and its own AI chat, with the option to run models on your device for more privacy.
 
 **Private data.** The same folder that holds a profile's public listings can also hold private data, locked so only you and the access keys you choose can open it, like health records for your doctor or notes your AI keeps for you. The standard already supports it; next is putting it to use in the app.
 
-**More complex markets.** As payments, stronger evidence for reviews (like payment receipts), and new services like arbiters, guarantees, or live tracking mature, more complex markets can begin to exist on top of them.
+**More complex categories.** As payments and new services like arbiters, guarantees, or live tracking mature, more complex categories can begin to exist on top of them.
 
-It's not perfect yet, but it's enough to show this can work. Growing Forest from simple deals into the rest of the economy takes a community: we need coders to stress-test and improve the architecture, people to propose and mature new markets, founders to build the missing services (or better versions of ours), and most of all, users to try it out.
+It's not perfect yet, but it's enough to show this can work. Growing Forest from simple deals into the rest of the economy takes a community: we need coders to stress-test and improve the architecture, people to propose and mature new categories, founders to build the missing services (or better versions of ours), and most of all, users to try it out.
 
 ## FAQ
 
@@ -80,11 +80,11 @@ Yes, and previous attempts failed for two main reasons: nobody was accountable, 
 
 **What stops Forest from becoming the next platform?**
 
-Nothing here depends on us. Your seed is yours, the standards are open, and anyone can run a verifier, host, index, or app, or propose a better market format. We built the first ones to prove this can work. If we ever stop serving you, you switch, and the network can keep going without us.
+Nothing here depends on us. Your seed is yours, the standards are open, and anyone can run a verifier, host, index, or app, or propose a better category format. We built the first ones to prove this can work. If we ever stop serving you, you switch, and the network can keep going without us.
 
 **Is it only for buying and selling?**
 
-No. A market is any way people deal with each other, with or without money, and even with just one side: authors and filmmakers sharing their work for people to review, finding a tennis partner, a language exchange, even a date.
+No. A category is any way people deal with each other, with or without money, and even with just one side: authors and filmmakers sharing their work for people to review, finding a tennis partner, a language exchange, even a date.
 
 **What does my profile show about me?**
 
@@ -96,11 +96,11 @@ The app and basic face verification are free, and come with starter credits that
 
 **What stops fake or unfair reviews?**
 
-First, indexes ignore reviews from unverified profiles, so nobody can create fake accounts to spam scores. Second, if a real, verified person starts writing fake or unfair reviews, others can report them, and indexes weigh each reviewer by their own reputation and habits so they start counting for very little.
+First, indexes ignore reviews from unverified profiles, so nobody can create fake profiles to spam scores. Second, if a real, verified person starts writing fake or unfair reviews, others can report them, and indexes weigh each reviewer by their own reputation and habits so they start counting for very little.
 
-**Do I have to start from zero in every market?**
+**Do I have to start from zero in every category?**
 
-No. In your first market, you can share your profile link with people you already deal with so they can review you and build a reputation you own. Across markets, the standard includes a zero-knowledge proof generated on your device that will let a new profile carry over the reputation you earned on your other profiles, while keeping them completely unlinked.
+No. In your first category, you can share your profile link with people you already deal with so they can review you and build a reputation you own. Across categories, the standard includes a zero-knowledge proof generated on your device that will let a new profile carry over the reputation you earned on your other profiles, while keeping them completely unlinked.
 
 **If more verifiers appear, can't someone make one seed per verifier?**
 
