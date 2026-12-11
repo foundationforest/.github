@@ -46,13 +46,13 @@ How we interact with software is moving to plain English, with AI apps even star
 
 ## Where we are
 
-We built the initial standards and services so the network works from day one, and a first version runs as a test with some simple markets while we rebuild it for launch.
+We built the initial standards and services so the network works from day one, and we are rebuilding that first version for launch.
 
 Everything is open source on GitHub (visit each repository for full technical details):
 
 **[Standards](https://github.com/foundationforest/standards):** The shared formats and cryptography (keys derived from your seed, zero-knowledge proofs, signed folders where each profile's data lives, and on-chain escrows for payments).
 
-**[Markets](https://github.com/foundationforest/markets):** The open JSON standards defining the roles, listings, and reviews in each market. Anyone can propose a new one.
+**[Shapes](https://github.com/foundationforest/shapes):** The open JSON standards defining the roles, listings, and reviews in each market. Anyone can propose a new one.
 
 **[Services](https://github.com/foundationforest/services):** The first verifier, host, index, and AI connector (MCP), which we run so the network works out of the box, while anyone can run their own to compete.
 
