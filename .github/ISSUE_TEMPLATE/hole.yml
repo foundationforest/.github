@@ -1,0 +1,30 @@
+name: Report a hole, or something unclear
+description: Something broken, wrong, confusing, or weaker than it claims.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Forest is a test network for now, and pushing on it is the point. Thank you.
+
+        If what you found could expose someone's data or keys, please write to support@forest.foundation first instead of posting it here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you find?
+      description: What you expected, and what you found instead. "This sentence confused me" counts.
+    validations:
+      required: true
+  - type: textarea
+    id: where
+    attributes:
+      label: Where is it?
+      description: A link, a file, a page or a step.
+    validations:
+      required: false
+  - type: textarea
+    id: how
+    attributes:
+      label: How can we see it ourselves?
+      description: Steps, a command or a screenshot. Leave it empty if it is about the idea itself.
+    validations:
+      required: false

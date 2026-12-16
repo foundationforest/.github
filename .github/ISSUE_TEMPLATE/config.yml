@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: No GitHub account, or something private?
+    url: https://github.com/foundationforest/.github/blob/main/SECURITY.md
+    about: Write to support@forest.foundation.

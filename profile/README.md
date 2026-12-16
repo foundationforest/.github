@@ -1,123 +1,69 @@
 # Forest
 
-Almost everything you need, someone else already makes or does. The hard part is finding and trusting them. Among people you know, word of mouth solves it. Among strangers, platforms like Uber, Airbnb, and Amazon solve it at scale. It's why you can get into a stranger's car or rent their home without thinking twice.
+Forest is an open network where strangers can find and trust each other with no platform in the middle.
 
-The catch is that solving it made us depend on them. Our profiles and reviews live inside their apps, and the more we use them, the harder it is to leave. So their focus shifts from serving us to extracting from us: bigger cuts from our deals, more ads in our search results, and any other way they can find to profit.
+Two things make that work, and they usually pull against each other. Each profile has one real person behind it, checked once, so someone who cheats cannot just start over. And each profile belongs to that person, so nobody can lock them in. Everything else a platform does (storing, checking, ranking) is a service anyone can run and anyone can leave.
 
-It doesn't have to work this way anymore. Today's technology lets us rethink how we find and trust people, with no dependency and an even better experience. We built Forest to prove it.
+The story of why is at [forest.foundation](https://forest.foundation). This page is the map: what the parts are, how they fit, and where to push on them.
 
-## How it works
+> **Test network.** Forest is a test network for now. It is free to use, and everything in it will be deleted before the real launch. Read it, try it, break it.
 
-The core rule: **you own your profiles.** If you own them, you can switch, and if you can switch, nobody can lock you in. Everything else a platform does (verifying users, storing listings, ranking results) unbundles into a mix of open standards and independent services competing to serve you. Coordinating all of this by hand would be too complex, so your AI handles it for you in plain English.
+## The parts
 
-### 1. Open standards: your profiles and markets
+| Part | What it does | The rules everyone shares | The copy we run |
+|---|---|---|---|
+| Profiles | One secret on your device, your seed, makes a separate profile for each role you play, such as tutor or guest. Nothing a profile holds or signs ties it to your others. | [standards/keys](https://github.com/foundationforest/standards/tree/main/keys) | On your device, in the [app](https://github.com/foundationforest/app) |
+| Storage | A host keeps each profile's folder of signed listings, reviews and files online, so the host can hide an item but can never fake one. It also carries your messages, locked (encrypted) so it cannot read them. | [standards/hosts](https://github.com/foundationforest/standards/tree/main/hosts) | [services/host](https://github.com/foundationforest/services/tree/main/host) |
+| Verification | A verifier checks once that you are one real person. Using its signature, your device proves on each profile that a checked person is behind it, without showing who that person is. | [standards/verifiers](https://github.com/foundationforest/standards/tree/main/verifiers) | [services/verifier](https://github.com/foundationforest/services/tree/main/verifier) |
+| Ranking | An index reads the hosts it chooses, checks every signature and proof itself, and ranks what it finds. Each index ranks its own way; ours publishes its formula. | [standards/indexes](https://github.com/foundationforest/standards/tree/main/indexes) | [services/index](https://github.com/foundationforest/services/tree/main/index) |
+| Markets | A shape is a small file saying what a listing and a review hold in one market, such as tutoring or a free place to stay, so every service can read every listing. | [shapes](https://github.com/foundationforest/shapes) | |
+| App | Holds your seed and puts all of it in one place: screens for you, and a connector (an MCP server) so the AI you already use can search, post and message for you. | | [app](https://github.com/foundationforest/app) |
+| Payments | Parked. For now people pay each other directly. | [standards/payments](https://github.com/foundationforest/standards/tree/main/payments) | |
 
-**Your profiles.** To own your profiles, you start by creating one secret seed held in your password manager. From it, your device creates a separate profile for each role you play (seller, renter, tutor) following a public recipe, so any app with your seed opens the same profiles. Nothing public links your profiles to each other, or to you.
+## How a deal moves through it
 
-**Markets.** Each kind of dealing between people (clothing sales, car rentals, tutoring) is called a market. Each market has an open JSON standard that defines its roles and the exact shape of its listings and reviews.
+1. The app makes your seed, kept behind a passkey, and from it a profile for the role you want, say `tutoring/tutor`.
+2. The verifier checks your face once and signs a number that only your seed can make. Your device turns that into a proof on each profile: a checked person is behind this one, and nothing more.
+3. You post a listing: a small signed entry in your profile's folder, at the host you chose, in its market's shape.
+4. The index reads the host, checks the entry and the proof itself, and lists it.
+5. Someone finds it, on the index or through their AI, and writes to you at your host. The conversation stays there, locked.
+6. Before you deal, you each give the other a handshake: a signed note that lets them review you. Then you make the deal. A review lives in its writer's folder, so the other side cannot erase it. Our index counts a review only when it includes a handshake.
 
-### 2. Independent services
+## Staying accountable
 
-Most markets need the same basic services to work, and anyone can run them. For example:
+A person has many profiles, and nothing public links them. So what stops a cheat from dropping a bad profile and starting clean? Three things:
 
-**Verifier.** Platforms check who is real so bad actors can't simply start over. Now, independent verifiers check that you're a real, unique person and sign your seed without ever seeing it. From that signature, your device proves that every profile you create comes from a verified seed without showing which one, allowing only one profile per role in each market.
+- **One person, one check.** Our verifier checks each person once: the same face cannot be checked for a second seed.
+- **One profile per role.** A seed makes exactly one profile for each role in each market. There is no second tutor profile to switch to.
+- **Reports follow the person.** A report says someone dealt dishonestly. Your device proves the total of reports across all your profiles, without showing which profiles they are. Trust works the same way: it is earned once, among people who know you, and a proof carries it to each of your profiles.
 
-**Host.** Platforms lock your listings and reviews inside their apps. Now, your profiles post them in each market's standard shape to a host you choose, signed so nobody can fake them and kept online for anyone to read. Messages to your profiles wait there too, locked so only you can read them.
+## Leaving
 
-**Index.** Platforms decide what you see with their own private algorithm. Now, because hosts are public, anyone can read a market's listings and reviews to create their own indexes and rank profiles with their own algorithms.
+Nothing here is built to hold you. This is how you leave each part, and what it costs.
 
-**Escrow.** Platforms hold your money in the middle of a deal. Now, payments can be locked in code-based escrows in digital dollars and released only on the terms you both agreed to, with the option to pick an arbiter in advance in case of a disagreement.
+| To leave | You do this | You keep | It costs |
+|---|---|---|---|
+| An app | Open your seed, written as 24 words, in another app | Everything | Nothing |
+| A host | Update your profile to name the new host, and copy your folder there. The old host keeps that one line, so readers find where you went | Your profile, everything in it, and what others wrote about you | Sending it all again. What you prepaid there, and your conversations, stay at the old host |
+| A verifier | Get checked by another | Your profiles | A new check. Each index decides which verifiers count |
+| An index | Read another | Everything: an index holds nothing of yours | Nothing |
+| An AI app | End the key you gave it | | Nothing |
 
-These few services are enough for many markets to work. Each of them is a market of its own, so providers compete for your choice and you can switch anytime.
+## Where it is weakest
 
-### 3. Using it: your AI
+- Today there is one host, one verifier and one index, and we run all three. Leaving becomes real when someone runs a second.
+- With more than one verifier, a person could get checked at each with a new seed. Each index answers that by choosing which verifiers it counts, and how much.
+- The proofs rest on a one-time setup (a trusted setup) that one party made: us. Whoever kept its secret could fake a proof. A public setup is planned before anyone else's service relies on them.
+- A conversation lives at one host. If that host goes away, the thread is lost unless your app kept a copy.
+- A handshake only helps if you ask for the other side's before the deal. Without it you cannot report them.
+- A network is worth what the people in it make it, and this one starts empty.
 
-How we interact with software is moving to plain English, with AI apps even starting to generate UI on demand depending on what you are doing. Through a standard connector (MCP), the AI app you already use (like ChatGPT or Claude) gets its own access keys to your profiles, under your permissions, so it can search, post, and message for you. You can also do it all yourself in the web app, but your AI is the easy way.
+Each part's README has its own Limits section, in full.
 
-## What this changes
+## Try it, read it, break it
 
-**Fair competition.** Indexes rank profiles by public reviews and the verifiers behind them. The way up is a better reputation earned through good work at a fair price, not a bigger ad spend.
+- **Try it:** [app.forest.foundation](https://app.forest.foundation). The free face check is the way in: it comes with the credits that pay for what you post and send. Then make a profile, post, message, or connect your AI. A listing whose title ends in "(test)" is a test offer, made up so there is something to find. Without the check you can still read everything the index and the hosts serve.
+- **Read it:** [standards](https://github.com/foundationforest/standards) for the rules, then [services](https://github.com/foundationforest/services) for how ours run.
+- **Break it:** open an issue on the repo the part lives in. No GitHub account? Write to support@forest.foundation.
 
-**One shared network.** Buyers and sellers in each market find each other in one place, instead of splitting across rival apps. You get the reach of a monopoly without the monopolist.
-
-**Any market can exist.** Anyone can propose a new market without building a company or an app. Joining takes one tap, and because you verify once, every new profile you create starts verified.
-
-**Beyond platforms.** Many companies exist just to bundle separate markets together. Once each piece is an open market on the same network, your AI can put multi-step deals together on the spot without needing a company in the middle.
-
-## Where we are
-
-We built the initial standards and services so the network works from day one, and we are rebuilding that first version for launch.
-
-Everything is open source on GitHub (visit each repository for full technical details):
-
-**[Standards](https://github.com/foundationforest/standards):** The shared formats and cryptography (keys derived from your seed, zero-knowledge proofs, signed folders where each profile's data lives, and on-chain escrows for payments).
-
-**[Shapes](https://github.com/foundationforest/shapes):** The open JSON standards defining the roles, listings, and reviews in each market. Anyone can propose a new one.
-
-**[Services](https://github.com/foundationforest/services):** The first verifier, host, index, and AI connector (MCP), which we run so the network works out of the box, while anyone can run their own to compete.
-
-**[App](https://github.com/foundationforest/app):** The web control panel to get verified, manage your profiles, and connect your AI.
-
-The Forest Foundation is a non-profit building this open network. Starting is free, and to sustain the foundation we charge small fees on some of our services. We will publish our finances.
-
-## What comes next
-
-**Payments.** Payments are not live yet. An early on-chain escrow is built and being tested. Next is turning it on in the app so you and your AI can transact safely.
-
-**Upgraded app.** A mobile app with new features, like notifications, easy ways to move money in and out, and its own AI chat, with the option to run models on your device for more privacy.
-
-**Private data.** The same folder that holds a profile's public listings can also hold private data, locked so only you and the access keys you choose can open it, like health records for your doctor or notes your AI keeps for you. The standard already supports it; next is putting it to use in the app.
-
-**More complex markets.** As payments and new services like arbiters, guarantees, or live tracking mature, more complex markets can begin to exist on top of them.
-
-It's not perfect yet, but it's enough to show this can work. Growing Forest from simple deals into the rest of the economy takes a community: we need coders to stress-test and improve the architecture, people to propose and mature new markets, founders to build the missing services (or better versions of ours), and most of all, users to try it out.
-
-## FAQ
-
-**Why now? Haven't people tried this before?**
-
-Yes, and previous attempts failed for two main reasons: nobody was accountable, so reviews meant little, and they were too hard for normal people to use. Today, a quick face check and a zero-knowledge proof make every profile accountable without exposing who you are, and AI makes it simple to use.
-
-**What stops Forest from becoming the next platform?**
-
-Nothing here depends on us. Your seed is yours, the standards are open, and anyone can run a verifier, host, index, or app, or propose a better market format. We built the first ones to prove this can work. If we ever stop serving you, you switch, and the network can keep going without us.
-
-**Is it only for buying and selling?**
-
-No. A market is any way people deal with each other, with or without money, and even with just one side: authors and filmmakers sharing their work for people to review, finding a tennis partner, a language exchange, even a date.
-
-**What does my profile show about me?**
-
-Nothing personal by default: only that a verified, unique person is behind it (and whether by a face check or an ID), its listings, and the reviews it has received. No name, no photo. To find out more or deal with someone, you message them and choose what to share there, like your name, photo, or contact info.
-
-**What is free and what costs?**
-
-The app and basic face verification are free, and come with starter credits that cover enough posts and messages to get started. Optional services, like the ID check or extra host credits once your starter credits run out, charge a small fee to sustain the foundation.
-
-**What stops fake or unfair reviews?**
-
-First, indexes ignore reviews from unverified profiles, so nobody can create fake profiles to spam scores. Second, if a real, verified person starts writing fake or unfair reviews, others can report them, and indexes weigh each reviewer by their own reputation and habits so they start counting for very little.
-
-**Do I have to start from zero in every market?**
-
-No. In your first market, you can share your profile link with people you already deal with so they can review you and build a reputation you own. Across markets, the standard includes a zero-knowledge proof generated on your device that will let a new profile carry over the reputation you earned on your other profiles, while keeping them completely unlinked.
-
-**If more verifiers appear, can't someone make one seed per verifier?**
-
-Yes, across different verifiers. That is why each index decides which verifiers it trusts and how much each counts. One seed verified by three verifiers is worth more than three seeds verified by one each, so people who want to look trustworthy get verified by several.
-
-**How does my AI act for me? Is it safe?**
-
-Your seed and your profiles' main keys are only unlocked on your device for the moment of each action. Your AI never touches them: it gets its own access key for each profile you choose, limited to what you allow (reading, posting, messaging), and you can end its access anytime.
-
-**How is my seed kept safe?**
-
-Your seed stays locked in a passkey inside your password manager. Nobody else ever sees it, us included. The one rule: never share it, because whoever has it controls your profiles.
-
-**What if I lose my device?**
-
-Your password manager syncs your passkey across your devices, and you can also export your seed as a backup, so losing a phone or computer doesn't lose your seed. Only if you lose every copy is it gone, and then no one can recover it, us included, because we never see it.
-
-**What happens if this works at scale?**
-
-A lot of how the economy looks today would change. Many existing companies would stop making sense, while many new ones would emerge to build the markets and services an open network needs. We don't know every way it will play out, but we believe it leads to a fairer, more open, and more efficient economy.
+Forest is built by the Forest Foundation, a non-profit run for now by its one founder. Only storage and verification will charge, just enough to keep it running, and the foundation's finances will be public. Everything is open source.
