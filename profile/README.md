@@ -17,20 +17,19 @@ The story of why is at [forest.foundation](https://forest.foundation). This page
 5. Someone finds it, on the index or through their AI, and writes to you at your host. The conversation stays there, locked (encrypted).
 6. Before you deal, you each give the other a **handshake**: a signed note that lets them review you. Then you make the deal. A review lives in its writer's folder, so the other side cannot erase it. Our index counts a review only when it includes a handshake.
 
-## The parts
+## The layers
 
-Each step above is a part with its own rules and, where one is needed, a copy we run.
+Each step above is one layer, with its own rules and, where one is needed, a copy we run. They are the same layers as on [forest.foundation](https://forest.foundation).
 
-| Part | What it does | The rules everyone shares | The copy we run |
+| Layer | What it does | The rules everyone shares | Where it runs |
 |---|---|---|---|
 | Profiles | One secret on your device, your seed, makes a separate profile for each role you play, such as tutor or guest. Nothing a profile holds or signs ties it to your others. | [standards/keys](https://github.com/foundationforest/standards/tree/main/keys) | On your device, in the [app](https://github.com/foundationforest/app) |
-| Storage | A host keeps each profile's folder of signed listings, reviews and files online, so the host can hide an item but can never fake one. It also carries your messages, locked (encrypted) so it cannot read them. | [standards/hosts](https://github.com/foundationforest/standards/tree/main/hosts) | [services/host](https://github.com/foundationforest/services/tree/main/host) |
-| Verification | A verifier checks once that you are one real person. Using its signature, your device proves on each profile that a checked person is behind it, without showing who that person is. | [standards/verifiers](https://github.com/foundationforest/standards/tree/main/verifiers) | [services/verifier](https://github.com/foundationforest/services/tree/main/verifier) |
-| Ranking | An index reads the hosts it chooses, checks every signature and proof itself, and ranks what it finds. Each index ranks its own way; ours publishes its formula. | [standards/indexes](https://github.com/foundationforest/standards/tree/main/indexes) | [services/index](https://github.com/foundationforest/services/tree/main/index) |
-| Markets | A shape is a small file saying what a listing and a review hold in one market, such as tutoring or a free place to stay, so every service can read every listing. | [shapes](https://github.com/foundationforest/shapes) | |
-| App | Holds your seed and puts all of it in one place: screens for you, and a connector (an MCP server, which we run) so the AI you already use can search, post and message for you. | | [app](https://github.com/foundationforest/app) |
-
-Payments are parked: for now people pay each other directly.
+| Verification | A verifier checks once that you are one real person. Using its signature, your device proves on each profile that a checked person is behind it, without showing who that person is. | [standards/verifiers](https://github.com/foundationforest/standards/tree/main/verifiers) | Our [verifier](https://github.com/foundationforest/services/tree/main/verifier) |
+| Storage | A host keeps each profile's folder of signed listings, reviews and files online, so the host can hide an item but can never fake one. It also carries your messages, locked (encrypted) so it cannot read them. | [standards/hosts](https://github.com/foundationforest/standards/tree/main/hosts) | Our [host](https://github.com/foundationforest/services/tree/main/host) |
+| Ranking | An index reads the hosts it chooses, checks every signature and proof itself, and ranks what it finds. Each index ranks its own way; ours publishes its formula. | [standards/indexes](https://github.com/foundationforest/standards/tree/main/indexes) | Our [index](https://github.com/foundationforest/services/tree/main/index) |
+| Markets | A shape is a small file saying what a listing and a review hold in one market, such as tutoring or a free place to stay, so every service can read every listing. | [shapes](https://github.com/foundationforest/shapes) | Nowhere: they are files |
+| Payments | Not live yet. Code on a public chain will hold the money until the terms both sides agreed are met, with no service in the middle. For now people pay each other directly. | [standards/payments](https://github.com/foundationforest/standards/tree/main/payments) | Nowhere yet |
+| App | Puts every layer in one place: screens for you, and a connector (an MCP server) so the AI you already use can search, post and message for you. It holds your seed. | | Our [app](https://github.com/foundationforest/app): the screens in your browser, the connector on our server |
 
 ## Staying accountable
 
