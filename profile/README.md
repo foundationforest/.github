@@ -4,14 +4,14 @@ Forest is an open network where strangers can find and trust each other with no 
 
 Two things make that work, and they usually pull against each other. Each profile has one real person behind it, checked once, so someone who cheats cannot just start over. And each profile belongs to that person, so nobody can lock them in. Everything else a platform does (storing, checking, ranking) is a service anyone can run and anyone can leave.
 
-The story of why is at [forest.foundation](https://forest.foundation). This page is the map: what the parts are, how they fit, and where to push on them.
+The story of why is at [forest.foundation](https://forest.foundation). This page is the map: what the parts are, how they fit, and where to push on them. Forest's own words are defined once, in [Words](https://github.com/foundationforest/standards/blob/main/WORDS.md).
 
 > **Test network.** Forest is a test network for now. It is free to use, and everything in it will be deleted before the real launch. Read it, try it, break it.
 
 ## How a deal moves through it
 
 1. The app makes your **seed**: one secret, kept behind a passkey on your device. From it, it makes a separate profile for each role you play, say `tutoring/tutor`.
-2. A **verifier** checks your face once and signs a number that only your seed can make. Your device turns that into a proof on each profile: a checked person is behind this one, and which verifier checked them. Nothing more.
+2. A **verifier** checks your face once and signs a number that only your seed can make. Your device turns that into a proof on each profile: a checked person is behind this one, and which verifier checked them. Not who you are.
 3. You post a listing: a small signed entry in your profile's folder. A **host** keeps the folder online, and the market's **shape** says what a listing holds.
 4. An **index** reads the host, checks the entry and the proof itself, and lists it.
 5. Someone finds it, on the index or through their AI, and writes to you at your host. The conversation stays there, locked (encrypted).
@@ -23,7 +23,7 @@ Each step above is one layer, with its own rules and, where one is needed, a cop
 
 | Layer | What it does | The rules everyone shares | Where it runs |
 |---|---|---|---|
-| Profiles | One secret on your device, your seed, makes a separate profile for each role you play, such as tutor or guest. Nothing a profile holds or signs ties it to your others. | [standards/keys](https://github.com/foundationforest/standards/tree/main/keys) | On your device, in the [app](https://github.com/foundationforest/app) |
+| Profiles | One secret on your device, your seed, makes a separate profile for each role you play, such as tutor or guest. By design nothing ties a profile to your others; only what you choose to put in two of them can. | [standards/keys](https://github.com/foundationforest/standards/tree/main/keys) | On your device, in the [app](https://github.com/foundationforest/app) |
 | Verification | A verifier checks once that you are one real person. Using its signature, your device proves on each profile that a checked person is behind it, without showing who that person is. | [standards/verifiers](https://github.com/foundationforest/standards/tree/main/verifiers) | Our [verifier](https://github.com/foundationforest/services/tree/main/verifier) |
 | Storage | A host keeps each profile's folder of signed listings, reviews and files online, so the host can hide an item but can never fake one. It also carries your messages, locked (encrypted) so it cannot read them. | [standards/hosts](https://github.com/foundationforest/standards/tree/main/hosts) | Our [host](https://github.com/foundationforest/services/tree/main/host) |
 | Ranking | An index reads the hosts it chooses, checks every signature and proof itself, and ranks what it finds. Each index ranks its own way; ours publishes its formula. | [standards/indexes](https://github.com/foundationforest/standards/tree/main/indexes) | Our [index](https://github.com/foundationforest/services/tree/main/index) |
@@ -35,9 +35,9 @@ Each step above is one layer, with its own rules and, where one is needed, a cop
 
 A person has many profiles, and nothing public links them. So what stops a cheat from dropping a bad profile and starting clean? Three things:
 
-- **One person, one check.** Our verifier checks each person once: while it holds your face, that face cannot be checked for a second seed.
+- **One person, one check.** Our verifier tries to check each person only once: a face it already holds is refused on a second seed. It is not airtight, and its Limits say where.
 - **One profile per role.** A seed makes exactly one profile for each role in each market. There is no second tutor profile to switch to.
-- **Reports follow the person.** A report says someone dealt dishonestly. Your device proves the total of reports across all your profiles, without showing which profiles they are. Trust works the same way: it is earned once, among people who know you, and a proof carries it to each of your profiles.
+- **Reports follow the person.** A report says someone dealt dishonestly. Your device proves the total of reports across all your verified profiles, without showing which profiles they are. Trust works the same way: it is earned once, among people who know you, and a proof carries it to each of your profiles.
 
 ## Keeping services honest
 
@@ -45,9 +45,9 @@ The rules take away the worst of what a service could do to you unseen: fake wha
 
 | Service | It cannot | It still could | What answers that |
 |---|---|---|---|
-| A host | Fake or change what you wrote: every reader checks your signature. Read what is locked. | Hide an entry, raise its price, go down. | It earns on every write, so it wants your folder. A profile can name several hosts, so you can add another, or move. |
+| A host | Fake or change what you wrote: every reader checks your signature. Read what is locked. | Hide an entry, raise its price, go down. | It earns on most writes, so it wants your folder. A profile can name several hosts, so you can add another, or move. |
 | A verifier | Learn which profiles are yours. Make a proof in your name. Take back a signature you hold. | Sign for people who do not exist. Nobody sees that happen. | It shows later, in what those people do, and every proof names the verifier that signed it. Each index decides how much that verifier counts, down to nothing. |
-| An index | Pass off a fake listing or review: anyone can check each one at its host. Learn which profiles are yours. Hold anything of yours. | Rank unfairly, hide people, write wrong numbers. | Everything it reads is public, so anyone can run another on the same data, and reading another costs you nothing. Ours publishes its formula and its inputs, so a wrong answer can be shown wrong. |
+| An index | Pass off a fake listing or review: anyone can check each one at its host. Learn which profiles are yours. Hold anything private of yours: what it remembers, it publishes. | Rank unfairly, hide people, write wrong numbers. | Everything it reads is public, so anyone can run another on the same data, and reading another costs you nothing. Ours publishes its formula and its inputs, so a wrong answer can be shown wrong. |
 | An app | Nothing: it holds your seed. | Anything, as you. | This is the part you have to trust. Ours is open source and runs in your browser, so you trust what our server sends you. Your seed opens in any other app. |
 
 ## Leaving
@@ -57,10 +57,10 @@ This is how you leave each part, and what it costs.
 | To leave | You do this | You keep | It costs |
 |---|---|---|---|
 | An app | Open your seed, written as 24 words, in another app | Everything | Nothing |
-| A host | Update your profile to name the new host, and copy your folder there | Your profile, everything in it, and what others wrote about you | Sending it all again. What you prepaid there, and your conversations, stay at the old host |
+| A host | Update your profile to name the new host, and copy your folder there. Our app cannot do this yet: it comes with a second host | Your profile, everything in it, and what others wrote about you | Sending it all again. What you prepaid there, and your conversations, stay at the old host |
 | A verifier | Get checked by another | Your profiles | A new check. Each index decides which verifiers count |
-| An index | Read another | Everything: an index holds nothing of yours | Nothing |
-| An AI app | End the key you gave it | | Nothing |
+| An index | Read another | Everything: an index holds nothing private of yours | Nothing |
+| An AI app | End the key you gave it | | The few credits it had not spent |
 
 ## Where it is weakest
 
@@ -68,14 +68,14 @@ This is how you leave each part, and what it costs.
 - With more than one verifier, a person could get checked at each with a new seed. Each index answers that by choosing which verifiers it counts, and how much.
 - The proofs rest on a one-time setup (a trusted setup) that one party made: us. Whoever kept its secret could fake a proof. A public setup is planned before anyone else's service relies on them.
 - A conversation lives at one host. If that host goes away, the thread is lost unless your app kept a copy.
-- A handshake only helps if you ask for the other side's before the deal. Without it you cannot report them.
+- A handshake only helps if you ask for the other side's before the deal. Without it, our index does not count your report.
 - A network is worth what the people in it make it, and this one starts empty.
 
 Each part's README has its own Limits section, in full.
 
 ## Try it, read it, break it
 
-- **Try it:** [app.forest.foundation](https://app.forest.foundation). The free face check is the way in: it comes with the credits that pay for what you post and send. Then make a profile, post, message, or connect your AI. A listing whose title ends in "(test)" is a test offer, made up so there is something to find. Without the check you can still search, at [index.forest.foundation](https://index.forest.foundation), and read everything the hosts serve.
+- **Try it:** [app.forest.foundation](https://app.forest.foundation). The free face check is the way in: it comes with the credits that pay for what you post and send. Then make a profile, post, message, or connect your AI. A listing or review that ends in "(test)" comes from a made-up test person, so there is something to find. Without the check you can still search, at [index.forest.foundation](https://index.forest.foundation), and read everything the hosts serve.
 - **Read it:** [standards](https://github.com/foundationforest/standards) for the rules, then [services](https://github.com/foundationforest/services) for how ours run.
 - **Break it:** open an issue on the repo the part lives in. No GitHub account? Write to support@forest.foundation.
 
