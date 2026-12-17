@@ -27,7 +27,7 @@ Each step above is one layer, with its own rules and, where one is needed, a cop
 | Verification | A verifier checks once that you are one real person. Using its signature, your device proves on each profile that a checked person is behind it, without showing who that person is. | [standards/verifiers](https://github.com/foundationforest/standards/tree/main/verifiers) | Our [verifier](https://github.com/foundationforest/services/tree/main/verifier) |
 | Storage | A host keeps each profile's folder of signed listings, reviews and files online, so the host can hide an item but can never fake one. It also carries your messages, locked (encrypted) so it cannot read them. | [standards/hosts](https://github.com/foundationforest/standards/tree/main/hosts) | Our [host](https://github.com/foundationforest/services/tree/main/host) |
 | Ranking | An index reads the hosts it chooses, checks every signature and proof itself, and ranks what it finds. Each index ranks its own way; ours publishes its formula. | [standards/indexes](https://github.com/foundationforest/standards/tree/main/indexes) | Our [index](https://github.com/foundationforest/services/tree/main/index) |
-| Markets | A shape is a small file saying what a listing and a review hold in one market, such as tutoring or a free place to stay, so every service can read every listing. | [shapes](https://github.com/foundationforest/shapes) | Nowhere: they are files |
+| Markets | A shape is a small file saying what a listing and a review hold in one market, such as tutoring or selling things you own, so every service can read every listing. | [shapes](https://github.com/foundationforest/shapes) | Nowhere: they are files |
 | Payments | Not live yet. Code on a public chain will hold the money until the terms both sides agreed are met, with no service in the middle. For now people pay each other directly. | [standards/payments](https://github.com/foundationforest/standards/tree/main/payments) | Nowhere yet |
 | App | Puts every layer in one place: screens for you, and a connector (an MCP server) so the AI you already use can search, post and message for you. It holds your seed. | | Our [app](https://github.com/foundationforest/app): the screens in your browser, the connector on our server |
 
@@ -40,9 +40,11 @@ Here they are yours: signed with your key, and open for anyone to read. Two thin
 - **A service keeps you only by serving you well.** You can leave any of them and keep your profiles ([Leaving](#leaving) says what each costs), so one that turns greedy or careless is one people can walk away from.
 - **Whoever wants to do better starts with the whole network.** A new index can read every listing and review on its first day. A new app can open any seed. A new host can take any folder. Doing one part better does not mean gathering a crowd first.
 
-The same goes for what is missing. Settling a dispute, covering a deal that goes wrong, delivering a parcel: none of it has to come from us. Each can be a service anyone builds, for people who are already here.
+The same goes for what is missing. Settling a dispute, covering a deal that goes wrong, delivering a parcel: none of it has to come from us. Each can be a service anyone builds, for people who are already here. And each deal takes only what it needs. On a platform, every fee pays for the referee, whether your deal needs one or not. Here a big deal can add a guarantee, and a haircut does not pay for it. Your AI can put together the pieces each deal needs. (The parked [payments](https://github.com/foundationforest/standards/tree/main/payments) escrow already leaves room for an arbiter both sides choose.)
 
-All of it needs people. The more who join, the more there is to build for, and better services bring more people. That loop has not started. We built a first version of every part so there is something to use, and something to improve.
+Markets add up the same way. A market is one small file, and every market shares the same people, the same checks and the same trust. A community that joins for one thing brings its people to every other, so a new market does not start from nothing, as a new platform does.
+
+All of it needs people. Nobody has to leave a platform to join: posting here costs a fraction of a cent, and your AI can do it for you. The more who join, the more there is to build for, and better services bring more people. That loop has not started. We built a first version of every part so there is something to use, and something to improve.
 
 ## Staying accountable
 
@@ -77,7 +79,7 @@ This is how you leave each part, and what it costs.
 
 ## Where it is weakest
 
-**People.** A network is worth what the people in it make it, and this one starts empty. So does your trust: it comes from people you know joining and connecting with you. And until people come, nobody else has a reason to run a service. Today there is one host, one verifier and one index, and we run all three, so leaving becomes real only when others exist. A second index would start with every listing and review, and nothing in the rules stops it from charging, but none exists yet. This is the one weakness code cannot fix.
+**People.** A network is worth what the people in it make it, and this one starts empty. So does your trust: it comes from people you know joining and connecting with you. And until people come, nobody else has a reason to run a service. Today there is one host, one verifier and one index, and we run all three, so leaving becomes real only when others exist. A second index would start with every listing and review, nothing in the rules stops it from charging, and once there are people to serve, any app or AI that wants to answer them well has a reason to run one. None exists yet. This is the one weakness code cannot fix.
 
 **Gaps that can be closed, by us or by anyone:**
 
@@ -87,7 +89,7 @@ This is how you leave each part, and what it costs.
 
 **Trade-offs we chose:**
 
-- No service holds your seed, so nobody can reset it. Lose your passkey, its backup and your 24 words, and your profiles are gone.
+- No service holds your seed, so nobody can reset it. Your passkey sits in your password manager, usually on all your devices, and you can also write your seed down as 24 words. Lose all of them and your profiles are gone.
 - Anyone can run a verifier, so a person could get checked at each with a new seed. Each index answers that by choosing which verifiers it counts, and how much.
 - A report needs a handshake, so nobody can report a stranger. But it only helps if you ask for the other side's before the deal: without it, our index does not count your report.
 
