@@ -6,7 +6,7 @@ Two things make that work, and they usually pull against each other. Each profil
 
 The story of why is at [forest.foundation](https://forest.foundation). This page is the map: what the parts are, how they fit, and where to push on them. Forest's own words are defined once, in [Words](https://github.com/foundationforest/standards/blob/main/WORDS.md).
 
-> **Test network.** Forest is a test network for now. It is free to use, and everything in it will be deleted before the real launch. Read it, try it, break it.
+> **Test network.** Forest is a test network for now. It is free to use, and everything in it will be deleted before the real launch. What runs differently until then is under [On the test network](#on-the-test-network). Read it, try it, break it.
 
 ## How a deal moves through it
 
@@ -72,6 +72,21 @@ This is how you leave each part, and what it costs.
 - A network is worth what the people in it make it, and this one starts empty.
 
 Each part's README has its own Limits section, in full.
+
+## On the test network
+
+Everything in Forest today is deleted before the real launch. Until then, a few things run differently, and this list is the one place that says which. The standards stay the same; what differs is how we run our services and the app. The list comes off at the real launch.
+
+| What | On the test network | At the real launch |
+|---|---|---|
+| The ID check | Off: the free face check is the only way in | Paid, at the price in the verifier's README |
+| Credits | Only the gift that comes with the face check; none for sale | Packs for sale too, at the prices in the host's README |
+| Deleting your face | At once, so the same person can be checked again on a new seed | Not at once; how it works is decided before the real launch |
+| Handshakes | Your first message to someone carries your handshake by itself | Decided before the real launch |
+| Proofs and reports | Sending a proof in a conversation, and reporting someone, are hidden in the app | Shown |
+| Test people | Made-up people fill each market. Their listings and reviews end in "(test)", our index and app count them as face-checked, and one writes once to each new person's market profile | Gone |
+| Markets | 8, each with test listings | Which markets, and how they are split, decided before the real launch |
+| Backups | None: if a server's disk is lost, what it held is gone | Backed up; how is decided before the real launch |
 
 ## Try it, read it, break it
 
