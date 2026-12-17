@@ -31,6 +31,19 @@ Each step above is one layer, with its own rules and, where one is needed, a cop
 | Payments | Not live yet. Code on a public chain will hold the money until the terms both sides agreed are met, with no service in the middle. For now people pay each other directly. | [standards/payments](https://github.com/foundationforest/standards/tree/main/payments) | Nowhere yet |
 | App | Puts every layer in one place: screens for you, and a connector (an MCP server) so the AI you already use can search, post and message for you. It holds your seed. | | Our [app](https://github.com/foundationforest/app): the screens in your browser, the connector on our server |
 
+## What changes when the profiles are yours
+
+On a platform, your profile, your reviews and your customers stay inside it. So it can raise its fees or sell the top spots, and you stay anyway. And anyone who wants to do better starts from nothing: no people, no listings, no reviews.
+
+Here they are yours: signed with your key, and open for anyone to read. Two things follow.
+
+- **A service keeps you only by serving you well.** You can leave any of them and keep your profiles ([Leaving](#leaving) says what each costs), so one that turns greedy or careless is one people can walk away from.
+- **Whoever wants to do better starts with the whole network.** A new index can read every listing and review on its first day. A new app can open any seed. A new host can take any folder. Doing one part better does not mean gathering a crowd first.
+
+The same goes for what is missing. Settling a dispute, covering a deal that goes wrong, delivering a parcel: none of it has to come from us. Each can be a service anyone builds, for people who are already here.
+
+All of it needs people. The more who join, the more there is to build for, and better services bring more people. That loop has not started. We built a first version of every part so there is something to use, and something to improve.
+
 ## Staying accountable
 
 A person has many profiles, and nothing public links them. So what stops a cheat from dropping a bad profile and starting clean? Three things:
@@ -64,14 +77,19 @@ This is how you leave each part, and what it costs.
 
 ## Where it is weakest
 
-- Today there is one host, one verifier and one index, and we run all three. Leaving becomes real when others exist. A host and a verifier can charge for what they do; what would pay for a second index is an open question.
-- With more than one verifier, a person could get checked at each with a new seed. Each index answers that by choosing which verifiers it counts, and how much.
+**People.** A network is worth what the people in it make it, and this one starts empty. So does your trust: it comes from people you know joining and connecting with you. And until people come, nobody else has a reason to run a service. Today there is one host, one verifier and one index, and we run all three, so leaving becomes real only when others exist. A second index would start with every listing and review, and nothing in the rules stops it from charging, but none exists yet. This is the one weakness code cannot fix.
+
+**Gaps that can be closed, by us or by anyone:**
+
+- Nobody settles a dispute. A report counts on its writer's word: it needs a handshake and weighs more the more its writer is trusted, but no one checks whether it is fair.
 - The proofs rest on a one-time setup (a trusted setup) that one party made: us. Whoever kept its secret could fake a proof. A public setup is planned before anyone else's service relies on them.
 - A conversation lives at one host. If that host goes away, the thread is lost unless your app kept a copy.
-- A handshake only helps if you ask for the other side's before the deal. Without it, our index does not count your report.
-- Nobody settles a dispute. A report counts on its writer's word: it needs a handshake and weighs more the more its writer is trusted, but no one checks whether it is fair.
+
+**Trade-offs we chose:**
+
 - No service holds your seed, so nobody can reset it. Lose your passkey, its backup and your 24 words, and your profiles are gone.
-- A network is worth what the people in it make it, and this one starts empty. So does your trust: it comes from people you know joining and connecting with you.
+- Anyone can run a verifier, so a person could get checked at each with a new seed. Each index answers that by choosing which verifiers it counts, and how much.
+- A report needs a handshake, so nobody can report a stranger. But it only helps if you ask for the other side's before the deal: without it, our index does not count your report.
 
 Each part's README has its own Limits section, in full.
 
