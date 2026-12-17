@@ -103,7 +103,7 @@ Everything in Forest today is deleted before the real launch. Until then, a few 
 | Credits | Only the gift that comes with the face check; none for sale | Packs for sale too, at the prices in the host's README |
 | Deleting your face | At once, with no undo, so the same person can be checked again on a new seed right away | After a wait, so starting over is slow; how long is decided before the real launch |
 | Handshakes | Your first message to someone carries your handshake by itself | Decided before the real launch |
-| Proofs and reports | Sending a proof in a conversation, and reporting someone, are hidden in the app | Shown |
+| Connections, proofs and reports | Hidden in the app, and left out of what the connector tells your AI: connecting with people you know, which is where trust comes from, sending a proof in a conversation, and reporting someone | Shown |
 | Test people | Made-up people fill each market. Their listings and reviews end in "(test)", our index and app count them as face-checked, and one writes once to each new person's market profile, answers once when they reply, and reviews them | Gone |
 | Markets | 8, each with test listings | Which markets, and how they are split, decided before the real launch |
 | Backups | None: if a server's disk is lost, what it held is gone | Backed up; how is decided before the real launch |
