@@ -35,7 +35,7 @@ Each step above is one layer, with its own rules and, where one is needed, a cop
 
 A person has many profiles, and nothing public links them. So what stops a cheat from dropping a bad profile and starting clean? Three things:
 
-- **One person, one check.** Our verifier tries to check each person only once: a face it already holds is refused on a second seed. It is not airtight, and its Limits say where.
+- **One person, one check.** Our verifier tries to check each person only once: a face it already holds is refused on a second seed. Someone who deletes their face can be checked again later on a new seed, which starts with no trust and no reviews. An ID check cannot be repeated on a new seed for five years, and our index counts it for more. Neither is airtight, and the verifier's Limits say where.
 - **One profile per role.** A seed makes exactly one profile for each role in each market. There is no second tutor profile to switch to.
 - **Reports follow the person.** A report says someone dealt dishonestly. Your device proves the total of reports across all your verified profiles, without showing which profiles they are. Trust works the same way: it is earned once, among people who know you, and a proof carries it to each of your profiles.
 
@@ -64,12 +64,14 @@ This is how you leave each part, and what it costs.
 
 ## Where it is weakest
 
-- Today there is one host, one verifier and one index, and we run all three. Leaving becomes real when others exist.
+- Today there is one host, one verifier and one index, and we run all three. Leaving becomes real when others exist. A host and a verifier can charge for what they do; what would pay for a second index is an open question.
 - With more than one verifier, a person could get checked at each with a new seed. Each index answers that by choosing which verifiers it counts, and how much.
 - The proofs rest on a one-time setup (a trusted setup) that one party made: us. Whoever kept its secret could fake a proof. A public setup is planned before anyone else's service relies on them.
 - A conversation lives at one host. If that host goes away, the thread is lost unless your app kept a copy.
 - A handshake only helps if you ask for the other side's before the deal. Without it, our index does not count your report.
-- A network is worth what the people in it make it, and this one starts empty.
+- Nobody settles a dispute. A report counts on its writer's word: it needs a handshake and weighs more the more its writer is trusted, but no one checks whether it is fair.
+- No service holds your seed, so nobody can reset it. Lose your passkey, its backup and your 24 words, and your profiles are gone.
+- A network is worth what the people in it make it, and this one starts empty. So does your trust: it comes from people you know joining and connecting with you.
 
 Each part's README has its own Limits section, in full.
 
@@ -79,12 +81,12 @@ Everything in Forest today is deleted before the real launch. Until then, a few 
 
 | What | On the test network | At the real launch |
 |---|---|---|
-| The ID check | Off: the free face check is the only way in | Paid, at the price in the verifier's README |
+| The ID check | Off: the free face check is the only way in. Lose your seed and you cannot be checked again | Paid, at the price in the verifier's README |
 | Credits | Only the gift that comes with the face check; none for sale | Packs for sale too, at the prices in the host's README |
-| Deleting your face | At once, so the same person can be checked again on a new seed | Not at once; how it works is decided before the real launch |
+| Deleting your face | At once, with no undo, so the same person can be checked again on a new seed right away | After a wait, so starting over is slow; how long is decided before the real launch |
 | Handshakes | Your first message to someone carries your handshake by itself | Decided before the real launch |
 | Proofs and reports | Sending a proof in a conversation, and reporting someone, are hidden in the app | Shown |
-| Test people | Made-up people fill each market. Their listings and reviews end in "(test)", our index and app count them as face-checked, and one writes once to each new person's market profile | Gone |
+| Test people | Made-up people fill each market. Their listings and reviews end in "(test)", our index and app count them as face-checked, and one writes once to each new person's market profile, answers once when they reply, and reviews them | Gone |
 | Markets | 8, each with test listings | Which markets, and how they are split, decided before the real launch |
 | Backups | None: if a server's disk is lost, what it held is gone | Backed up; how is decided before the real launch |
 
